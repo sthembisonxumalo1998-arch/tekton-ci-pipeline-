@@ -9,6 +9,7 @@ spec:
     - name: repo-url
     - name: branch
       default: "main"
+    - name: build-image
   tasks:
     - name: init
       workspaces:
@@ -64,7 +65,7 @@ spec:
         - tests
       params:
       - name: IMAGE
-        value: "image-registry.openshift-image-registry.svc:5000/sn-labs-sthembisonxu/cd-image:latest"
+        value: "$(params.build-image)"
       - name: TLSVERIFY
         value: "false"
     - name: deploy
